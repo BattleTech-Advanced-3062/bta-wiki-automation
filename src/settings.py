@@ -70,6 +70,8 @@ quirk_dir_list = [bta_dir + "BT Advanced Mech Quirks/attachment/", bta_dir + "BT
 
 thermal_dir_list = [bta_dir + "BT Advanced Gear/heatsink/"]
 
+starter_collection_list = [bta_dir + "BT Advanced Starters/BTA_itemCollection_Mechs/"]
+
 
 api_url = "https://www.bta3062.com/api.php"
 
