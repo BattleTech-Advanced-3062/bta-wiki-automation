@@ -72,6 +72,7 @@ thermal_dir_list = [bta_dir + "BT Advanced Gear/heatsink/"]
 
 starter_collection_list = [bta_dir + "BT Advanced Starters/BTA_itemCollection_Mechs/"]
 
+starter_list = [bta_dir + "BT Advanced Starters/BTA_Starters_Base/", bta_dir + "BT Advanced Starters/BTA_Starters_Theme/"]
 
 api_url = "https://www.bta3062.com/api.php"
 
