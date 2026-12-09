@@ -22,7 +22,7 @@ def process_collection_files(directories):
                     file_path = os.path.join(root, file)
                     collection_dict.update(parse_collection_csv(file_path))
 
-    pp(collection_dict)
+    #pp(collection_dict)
     return collection_dict
 
 def parse_collection_csv(file_path):
@@ -57,4 +57,4 @@ def parse_collection_csv(file_path):
 
 if __name__ == "__main__":
     processed_list = process_collection_files(starter_collection_list)
-    #pp(processed_list)
+    pp(processed_list)

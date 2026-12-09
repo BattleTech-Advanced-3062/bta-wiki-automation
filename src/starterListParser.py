@@ -20,11 +20,11 @@ def process_list_files(directories):
                     and file not in excluded_files
                 ):
                     file_path = os.path.join(root, file)
-                    pp(file_path)
+                    #pp(file_path)
                     list_entry = parse_list_json(file_path)
                     #pp(ability_entry)
                     #pp(list_entry)
-                    #list_dict.update(list_entry)
+                    list_dict.update(list_entry)
 
     #pp(list_dict)
     return list_dict
@@ -33,11 +33,55 @@ def parse_list_json(file_path):
     #pp(file_path)
     with open(file_path, 'r') as file:
         data = json.load(file)
-        pp(data)
-    #return {ability_id: ability_entry }
+    #pp(data)
+    target_id = data.get("TargetID")
+
+    results = {}
+    for instruction in data.get("Instructions", []):
+        value = instruction.get("Value", {})
+        option_id = value.get("ID")
+
+        starting_system = next(
+            (c["ConstantValue"]
+             for c in value.get("DifficultyConstants", [])
+             if c.get("ConstantName") == "StartingSystems"),
+            None,
+        )
+
+        results[option_id] = {
+            "target_id": target_id,
+            "name": value.get("Name"),
+            "starting_system": starting_system,
+        }
+
+        collection_list = next(
+            (c["ConstantValue"]
+             for c in value.get("DifficultyConstants", [])
+             if c.get("ConstantName") == "StartingRandomMechLists"),
+            None,
+        )
+        collection_list = collection_list.replace("_", "")
+    
+    list_name = value.get("Name")
+    list_id = option_id.replace("diff_", "")
+    if "BTA_Starters_Base" in file_path:
+        faction_info = faction_lookup[list_id]
+    else:
+        faction_info = "N/A"
+    #pp(faction_info)
+    list_entry = {
+        "path": file_path,
+        "id": list_id,
+        "name": list_name,
+        "faction_info": faction_info,
+        "starting_system": starting_system,
+        "collection_list": collection_list
+    }    
+    #pp(list_entry)
+    return {list_name: list_entry }
 
     #return {list_id: {list_name : items}}
 
 if __name__ == "__main__":
     processed_list = process_list_files(starter_list)
-    #pp(processed_list)
+    pp(processed_list)
