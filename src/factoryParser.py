@@ -73,5 +73,5 @@ def add_factory_contents(collection_name, csv_files_index, item_collection_list,
     return item_collection_list
 
 if __name__ == "__main__":
-    result = process_files(sys.argv[1])
-    #pp(result)
+    result = process_files(bta_dir + "DynamicShops/sshops")
+    pp(result)
