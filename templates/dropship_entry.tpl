@@ -1,35 +1,37 @@
 
-= {{ dropship.name }} =
+= {{ name }} =
 
-<Description text of the ship class, probably custom written, there's nowhere specific to take this from in-game because I have nowhere in-game to put this kind of "this is what your ship is" text.>
-
+{{description}}
 
 == Images ==
 
-{{ dropship.image }}
+name_of_image.png
 
 == Starting Data ==
 
 Starting Data of the ship, taken from one of two sources: either the shipdef in UDS *or* taken from the events I wrote that detail all the ship data, example provided on Discord. Looks a little like this from the event files (please excuse the formatting, this is straight from JSON, this is for the Broadsword):
 
-        \r\n\r\n<b><color=#F79232>Initial Mech and Vehicle Storage:</color></b> {{ dropship.initial_unit_count}}
+        \r\n\r\n<b><color=#F79232>Initial Mech and Vehicle Storage:</color></b> {{ initial_unit_count}}
 
-        \r\n\r\n<b><color=#F79232>Maximum Mech and Vehicle Storage:</color></b> {{ dropship.max_unit_count}}
+        \r\n\r\n<b><color=#F79232>Maximum Mech and Vehicle Storage:</color></b> {{ max_unit_count}}
 
-        \r\n\r\n<b><color=#F79232>Starting Maximum Deployment Tonnage:</color></b> {{ dropship.base_deploy_tonnage}}
+        \r\n\r\n<b><color=#F79232>Starting Maximum Deployment Tonnage:</color></b> {{ base_deploy_tonnage}}
 
-        \r\n\r\n<b><color=#F79232>Upgraded Maxium Deployment Tonnage:</color></b> {{ dropship.max_deploy_tonnage}}
+        \r\n\r\n<b><color=#F79232>Upgraded Maxium Deployment Tonnage:</color></b> {{ max_deploy_tonnage}}
 
-        \r\n\r\n<b><color=#F79232>Deployment Drop Slots:</color></b> {{ dropship.max_deploy_tonnage}}
+        \r\n\r\n<b><color=#F79232>Deployment Drop Slots:</color></b> {{ max_deploy_tonnage}}
 
-        \r\n\r\n<b><color=#F79232>Initial MechWarrior Berths:</color></b> {{ dropship.base_berths}}
+        \r\n\r\n<b><color=#F79232>Initial MechWarrior Berths:</color></b> {{ base_berths}}
 
-        \r\n\r\n<b><color=#F79232>Maximum MechWarrior Berths:</color></b> {{ dropship.max_berths}}
+        \r\n\r\n<b><color=#F79232>Maximum MechWarrior Berths:</color></b> {{ max_berths}}
 
-        \r\n\r\n<b><color=#F79232>Base Monthly Upkeep Cost:</color></b> {{ dropship.upkeep_cost}} CBills
+        \r\n\r\n<b><color=#F79232>Base Monthly Upkeep Cost:</color></b> {{ upkeep_cost}} CBills
 
-        \r\n\r\n<b><color=#F79232>Purchase Price:</color></b> 1{{ dropship.purchase_cost}} CBills
+        \r\n\r\n<b><color=#F79232>Purchase Price:</color></b> {{ purchase_cost}} CBills
 
+=== Ship History ===
+
+{{ history }}
 
 == Ship Upgrade Tree ==
 

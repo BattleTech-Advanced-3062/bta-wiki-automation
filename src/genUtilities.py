@@ -5,6 +5,7 @@ from settings import *
 import re
 from pprint import pp
 from collections import Counter
+from pathlib import Path
 
 
 
@@ -326,3 +327,9 @@ def get_linked_location_counts(data):
 
 def faction_table_lookup(faction, field):
     return faction_lookup.get(faction, {}).get(field)
+
+def load_history_file(path: str, history_id: str) -> dict:
+    """Load upgradedefs/<history_id>.json next to the given dropship def path."""
+    upgrade_dir = Path(path).parent.parent / "upgradedefs"
+    with open(upgrade_dir / f"{history_id}.json", encoding="utf-8") as f:
+        return json.load(f)

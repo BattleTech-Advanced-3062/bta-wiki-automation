@@ -6,8 +6,6 @@ from pprint import pp
 import genUtilities
 from settings import *
 
-dropship_dir_list = [bta_dir + "BT Advanced Dropships/dropshipdefs/"]
-dropshipupgrade_dir_list = [bta_dir + "BT Advanced Dropship/upgradedefs/"]
 
 def process_dropship_files(directories):
     dropship_dict = {}
@@ -21,37 +19,66 @@ def process_dropship_files(directories):
                     #pp(dropship_entry)
                     dropship_dict.update(dropship_entry)
     
+    #pp(dropship_dict)
     return dropship_dict
 
 def parse_dropship_json(file_path):
     with open(file_path, 'r') as file:
         data = json.load(file)
-    dropship_ID = data.get("Description", {}).get("Id", "unknown")
-    dropship_name = data.get("Description", {}).get("Name", "unknown")
-    description = data.get("Description", {}).get("LongDescription", "unknown")
-    description = genUtilities.strip_color_tags(details)
-    purchase_cost = data.get("Costs", {}).get("purchase", "unknown")
-    upkeep_cost = data.get("Costs", {}).get("upkeep", "unknown")
-    base_berths = data.get("Berths", {}).get("BasePilots", unknown)
-    max_berths = data.get("Berths", {}).get("MaxPilots", unknown)
-    hangar_bays = data.get("HangarBays", {}) # More shit goes here
-    hangar_bays = data.get("HangarBays", {}) # More shit goes here
-    initial_mech_count = data.get() # figure out data mapping for BASE_HANGER
-    initial_vic_count = data.get() # figure out data mapping for vehicle_bays
-    initial_unit_count = # initial_mech_count + initial_vic_count
-    max_mech_count = data.get() # figure out data mapping for BASE_HANGER
-    max_vic_count = data.get() # figure out data mapping for vehicle_bays
-    max_unit_count = # max_mech_count + max_vic_count
-    base_deploy_tonnage = data.get("DropBays", {}).get("baseTonnage", unknown)
-    max_deploy_tonnage = data.get("DropBays", {}).get("maxTonnage", unknown)
-    history = data.get() # get history from Upgrades
-    upgrades = data.get("Upgrades", {})
-    icon = data.get("Description", {}).get("Icon", "unknown")
+    #pp(data)
+    dropship_ID = data.get("Description", {}).get("Id", "")
+    dropship_name = data.get("Description", {}).get("Name", "")
+    description = data.get("Description", {}).get("LongDescription", "")
+    description = genUtilities.strip_color_tags(description)
+    purchase_cost = data.get("Costs", {}).get("purchase", "")
+    upkeep_cost = data.get("Costs", {}).get("upkeep", "")
+    base_berths = data.get("Berths", {}).get("BasePilots", )
+    max_berths = data.get("Berths", {}).get("MaxPilots", )
+    hangar_bays = data.get("HangarBays", []) # More shit goes here
+    by_id = {bay["bayId"]: bay for bay in hangar_bays}
+    initial_mech_count = by_id["BASE_HANGER"]["baseBays"]    
+    initial_vic_count     = by_id["vehicle_bays"]["baseBays"] 
+    max_mech_count = by_id["BASE_HANGER"]["baseBays"]    
+    max_vic_count     = by_id["vehicle_bays"]["baseBays"] 
+    initial_unit_count = initial_mech_count + initial_vic_count
+    max_unit_count = max_mech_count + max_vic_count
+    base_deploy_tonnage = data.get("DropBays", {}).get("baseTonnage", )
+    max_deploy_tonnage = data.get("DropBays", {}).get("maxTonnage", )
+    upgrades = data.get("Upgrades", [])
+    upgrades_by_system = {
+        system["systemId"]: {
+            "category": category["categoryId"],
+            "header": system["headerText"],
+            "innate": system.get("innateUpgrades", []),
+            "optional": system.get("optionalUpgrades", []),
+        }
+        for category in upgrades
+        for system in category.get("systems", [])
+    }
+    innate = upgrades_by_system.get("ship_info", {}).get("innate", [])
+    historyID = innate[0] if innate else None    
+    history_file_contents = genUtilities.load_history_file(file_path, historyID)
+    history = history_file_contents.get("Description").get("Details")
+    #pp(history_file)
+    #history = 
+    icon = data.get("Description", {}).get("Icon", "")
     dropship_details = {
         "path": file_path,
         "dropship_ID": dropship_ID,
         "name": dropship_name,
-        "details": details,
-        "icon": icon
+        "description": description,
+        "purchase_cost": purchase_cost,
+        "upkeep_cost": upkeep_cost,
+        "base_berths": base_berths,
+        "max_berths": max_berths,
+        "initial_unit_count": initial_unit_count,
+        "max_unit_count": max_unit_count,
+        "base_deploy_tonnage": base_deploy_tonnage,
+        "max_deploy_tonnage": max_deploy_tonnage,
+        "history": history
     }
-    return {dropship_name: dropship_detials }
+    return {dropship_name: dropship_details }
+
+if __name__ == "__main__":
+    processed_list = process_dropship_files(dropship_dir_list)
+    #pp(processed_list)
