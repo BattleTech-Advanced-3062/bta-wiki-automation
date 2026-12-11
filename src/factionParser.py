@@ -69,6 +69,6 @@ def index_csv_files(directory):
     return csv_files
 
 if __name__ == "__main__":
-    result = process_files(sys.argv[1], sys.argv[2])
-    #pp(result)
+    result = process_files(bta_dir + "DynamicShops/fshops", "itemCollection_")
+    pp(result)
 

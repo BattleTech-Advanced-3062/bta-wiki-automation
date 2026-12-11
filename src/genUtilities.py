@@ -120,6 +120,7 @@ def get_display_name(item):
             # Check if the file is the target JSON file
             if file == item+".json":
                 file_path = os.path.join(root, file)
+                #pp(file_path)
                 with open(file_path, 'r') as json_file:
                     data = json.load(json_file)
                     # Use UIName if available, otherwise use Name because fucking vehicledefs
