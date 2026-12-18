@@ -329,7 +329,11 @@ def faction_table_lookup(faction, field):
     return faction_lookup.get(faction, {}).get(field)
 
 def load_history_file(path: str, history_id: str) -> dict:
-    """Load upgradedefs/<history_id>.json next to the given dropship def path."""
-    upgrade_dir = Path(path).parent.parent / "upgradedefs"
-    with open(upgrade_dir / f"{history_id}.json", encoding="utf-8") as f:
-        return json.load(f)
+
+    filename = f"{history_id}.json"
+
+    for directory in dropshipupgrade_dir_list:
+        for match in sorted(Path(directory).rglob(filename)):
+            with open(match, encoding="utf-8") as f:
+                return json.load(f)
+

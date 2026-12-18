@@ -15,7 +15,7 @@ def render_dropship(dropship):
     context = dropship
     if "GITHUB_ACTIONS" in os.environ or "LOCAL_OVERRIDE" in os.environ:
         # Wiki page writing
-        print("Posting to the wiki")
+        print("Posting to the wiki:" + dropship_name + "_Dropship")
         page_title = dropship_name + "_Dropship"
         genUtilities.post_to_wiki(session, csrf_token, page_title, template.render(**context))
     else:
@@ -28,7 +28,7 @@ def render_dropship(dropship):
 if __name__ == "__main__":
     #results = dropshipParser.process_files("../DynamicShops/fshops", "itemCollection_")
     results = dropshipParser.process_dropship_files(dropship_dir_list)
-    pp(results)
+    #pp(results)
     
     for dropship in results.values():
         #pp(dropship)

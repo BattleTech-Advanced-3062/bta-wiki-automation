@@ -74,9 +74,9 @@ starter_collection_list = [bta_dir + "BT Advanced Starters/BTA_itemCollection_Me
 
 starter_list = [bta_dir + "BT Advanced Starters/BTA_Starters_Base/", bta_dir + "BT Advanced Starters/BTA_Starters_Theme/"]
 
-dropship_dir_list = [bta_dir + "BT Advanced Dropships/dropshipdefs/"]
+dropship_dir_list = [bta_dir + "UsedDropshipSalesman/customDropships/"]
 
-dropshipupgrade_dir_list = [bta_dir + "BT Advanced Dropships/upgradedefs/"]
+dropshipupgrade_dir_list = [bta_dir + "UsedDropshipSalesman/shipUpgrades"]
 
 api_url = "https://www.bta3062.com/api.php"
 
