@@ -10,6 +10,8 @@ Note: 'Mechs marked with an asterisk (*) are DLC exclusive and will not be inclu
 
 '''Starting Planet:''' {{entry.starting_system}}
 
+'''Starting Dropship:''' [[{{entry.dropship}}_Dropship|{{entry.dropship}}]]
+
 {| cellpadding=5
 {%- for t in entry.templates %}
 {{ t }}
@@ -21,6 +23,8 @@ Note: 'Mechs marked with an asterisk (*) are DLC exclusive and will not be inclu
 {%- for entry in theme_dict.values() %}
 === {{entry.name}} ===
 '''Starting Planet:''' {{entry.starting_system}}
+
+'''Starting Dropship:''' [[{{entry.dropship}}_Dropship|{{entry.dropship}}]]
 {| cellpadding=5
 {%- for t in entry.templates %}
 {{ t }}

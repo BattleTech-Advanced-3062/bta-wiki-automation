@@ -39,10 +39,10 @@ def render_starterList(entries):
     if "GITHUB_ACTIONS" in os.environ or "LOCAL_OVERRIDE" in os.environ:
         # Wiki page writing
         print("Posting to the wiki")
-        page_title = "Test Faction Starter Lists"
+        page_title = "Faction Starter Lists"
         genUtilities.post_to_wiki(session, csrf_token, page_title, template.render(**context))
     else:
-        bulk_filename = "Test_Faction_Starter_List.wiki"
+        bulk_filename = "Faction_Starter_List.wiki"
         #pp(context)
         print("Writing locally: " + bulk_filename)
         with open(bulk_filename, mode="w", encoding="utf-8") as actuators:

@@ -69,12 +69,14 @@ def parse_list_json(file_path):
     else:
         faction_info = "N/A"
     #pp(faction_info)
+    dropship = data.get("DropShipName")
     list_entry = {
         "path": file_path,
         "id": list_id,
         "name": list_name,
         "faction_info": faction_info,
         "starting_system": starting_system,
+        "dropship": dropship,
         "collection_list": collection_list
     }    
     #pp(list_entry)
