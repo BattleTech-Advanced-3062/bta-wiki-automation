@@ -8,7 +8,7 @@ from pprint import pp
 from settings import *
 
 template = environment.get_template("dropship_entry.tpl")
-#session, csrf_token = genUtilities.create_wiki_session()
+session, csrf_token = genUtilities.create_wiki_session()
 
 def render_dropship(dropship):
     dropship_name = dropship.get("name")
