@@ -14,24 +14,26 @@ def create_wiki_session():
     username = os.getenv("WIKI_USER")
     password = os.getenv("WIKI_PASS")
 
-    # Ensure username and password are set
     if not username or not password:
         raise ValueError("Username or password not found in environment variables.")
 
-    # Initialize session
     session = requests.Session()
 
-    # Step 1: Get an edit token
+    # Step 1: Get a login token
     login_token_resp = session.get(api_url, params={
         "action": "query",
         "meta": "tokens",
         "type": "login",
         "format": "json"
     })
+    login_token_data = parse_json_response(login_token_resp, "Fetching login token")
 
-    login_token = login_token_resp.json()["query"]["tokens"]["logintoken"]
+    try:
+        login_token = login_token_data["query"]["tokens"]["logintoken"]
+    except KeyError:
+        raise RuntimeError(f"Unexpected login token response: {login_token_data}") from None
 
-    # Step 2: Log in to the MediaWiki API
+    # Step 2: Log in
     login_resp = session.post(api_url, data={
         "action": "login",
         "lgname": username,
@@ -39,20 +41,40 @@ def create_wiki_session():
         "lgtoken": login_token,
         "format": "json"
     })
+    login_data = parse_json_response(login_resp, "Logging in")
 
-    # Check if login was successful
-    if login_resp.json().get("login", {}).get("result") != "Success":
-        raise Exception("Login failed: " + str(login_resp.json()))
+    if login_data.get("login", {}).get("result") != "Success":
+        raise Exception("Login failed: " + str(login_data))
 
-    # Step 3: Fetch the CSRF token for editing
+    # Step 3: Fetch the CSRF token
     csrf_token_resp = session.get(api_url, params={
         "action": "query",
         "meta": "tokens",
         "format": "json"
     })
-    csrf_token = csrf_token_resp.json()["query"]["tokens"]["csrftoken"]
+    csrf_data = parse_json_response(csrf_token_resp, "Fetching CSRF token")
+
+    try:
+        csrf_token = csrf_data["query"]["tokens"]["csrftoken"]
+    except KeyError:
+        raise RuntimeError(f"Unexpected CSRF token response: {csrf_data}") from None
 
     return session, csrf_token
+
+def parse_json_response(resp: requests.Response, step: str) -> dict:
+    """Return resp.json(), or raise an error that includes what the server actually sent."""
+    try:
+        return resp.json()
+    except requests.exceptions.JSONDecodeError:
+        body = resp.text.strip()
+        preview = body[:500] + ("..." if len(body) > 500 else "")
+        raise RuntimeError(
+            f"{step}: expected JSON but got something else.\n"
+            f"  URL: {resp.url}\n"
+            f"  Status: {resp.status_code}\n"
+            f"  Content-Type: {resp.headers.get('Content-Type')}\n"
+            f"  Body: {preview or '<empty>'}"
+        ) from None
 
 def fetch_csrf_token(session):
     csrf_token_resp = session.get(api_url, params={
