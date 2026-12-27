@@ -6,7 +6,7 @@ import genUtilities
 from settings import *
 
 if os.getenv("WIKI_USER") and os.getenv("WIKI_PASS"):
-    session, csrf_token = genUtilities.create_wiki_session()()
+    session, csrf_token = genUtilities.create_wiki_session()
 def test_api_connection(session, csrf_token):
     search_resp = session.get(api_url, params={
         "action": "query",

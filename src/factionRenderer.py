@@ -9,7 +9,7 @@ from settings import *
 
 template = environment.get_template("factionStore.tpl")
 if os.getenv("WIKI_USER") and os.getenv("WIKI_PASS"):
-    session, csrf_token = genUtilities.create_wiki_session()()
+    session, csrf_token = genUtilities.create_wiki_session()
 
 def check_faction_page(session, faction):
     faction_url = faction.replace(" ", "_")
