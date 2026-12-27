@@ -7,7 +7,8 @@ import structureParser
 from settings import *
 
 template = environment.get_template("structures.tpl")
-session, csrf_token = genUtilities.create_wiki_session()
+if os.getenv("WIKI_USER") and os.getenv("WIKI_PASS"):
+    session, csrf_token = genUtilities.create_wiki_session()()
 
 def render_structure_table(structures):
     context = {
