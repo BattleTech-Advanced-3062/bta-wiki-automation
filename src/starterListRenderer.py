@@ -8,7 +8,8 @@ from pprint import pp
 from settings import *
 
 template = environment.get_template("factionStarterList.tpl")
-session, csrf_token = genUtilities.create_wiki_session()
+if os.getenv("WIKI_USER") and os.getenv("WIKI_PASS"):
+    session, csrf_token = genUtilities.create_wiki_session()()
 
 def render_starterList(entries):
     theme_dict, base_dict, other = {}, {}, {}

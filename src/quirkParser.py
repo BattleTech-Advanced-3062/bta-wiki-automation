@@ -25,7 +25,7 @@ def process_quirk_files(directories):
                     #and not any(fnmatch(file, pattern) for pattern in excluded_patterns)
                 ):
                     file_path = os.path.join(root, file)
-                    #pp(file_path)
+                    pp(file_path)
 
                     with open(file_path, "r") as f:
                         data = json.load(f)

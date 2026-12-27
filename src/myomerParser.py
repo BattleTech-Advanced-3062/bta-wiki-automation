@@ -33,6 +33,7 @@ def process_myomer_files(directories):
                     and file not in excluded_files
                 ):
                     file_path = os.path.join(root, file)
+                    pp(file_path)
 
                     with open(file_path, "r") as f:
                         data = json.load(f)

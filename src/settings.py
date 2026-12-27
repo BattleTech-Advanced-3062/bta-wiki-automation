@@ -5,7 +5,8 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 import genUtilities
 
 if not "GITHUB_ACTIONS" in os.environ or "LOCAL_OVERRIDE" in os.environ:
-    bta_dir = "../../BattleTech-Advanced/"
+    #bta_dir = "../../BattleTech-Advanced/"
+    bta_dir = "../../amids-vers/BattleTech-Advanced/"
     jinja_dir = "../templates/"
 elif "GITHUB_ACTIONS" in os.environ:
     bta_dir = "/home/runner/work/BattleTech-Advanced/BattleTech-Advanced/bta/"
