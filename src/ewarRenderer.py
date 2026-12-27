@@ -9,7 +9,7 @@ from settings import *
 template = environment.get_template("ewar.tpl")
 
 if os.getenv("WIKI_USER") and os.getenv("WIKI_PASS"):
-    session, csrf_token = genUtilities.create_wiki_session()()
+    session, csrf_token = genUtilities.create_wiki_session()
 
 def render_ewar_table(data):
     if "GITHUB_ACTIONS" in os.environ or "LOCAL_OVERRIDE" in os.environ:

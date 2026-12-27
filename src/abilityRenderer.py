@@ -8,7 +8,7 @@ from settings import *
 
 template = environment.get_template("ability.tpl")
 if os.getenv("WIKI_USER") and os.getenv("WIKI_PASS"):
-    session, csrf_token = genUtilities.create_wiki_session()()
+    session, csrf_token = genUtilities.create_wiki_session()
 
 def render_ability_entry(ability):
     ability_info = dict(ability[1])
