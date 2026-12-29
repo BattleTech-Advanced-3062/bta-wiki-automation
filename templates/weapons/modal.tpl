@@ -11,7 +11,7 @@ A slightly more complex example is a HAG20 which does 50 damage per shot multipl
 
 {#- ---------------- NON-MODE WEAPONS (single table) ---------------- #}
 {%- if groups["non_modes"] %}
-<div class="noresize">
+
 {| class="wikitable"
 !
 !
